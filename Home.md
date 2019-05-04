@@ -1,4 +1,20 @@
 Welcome to the articles wiki!
+
+
+
+spark-submit --master local --driver-memory 4g --num-executors 2 --executor-memory 2g --executor-cores 2  \
+               --className=com.nordstrom.nap.mm.app.MetaMorph \
+               --jars  /Users/e1xx/Downloads/config-1.2.1.jar \
+               --files "/Users/e1xx/repos/nap/metamorph/src/main/resources/metamorph-semantics.json", "/Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph.conf" \
+               /Users/e1xx/repos/nap/metamorph/target/metamorph-1.0-SNAPSHOT.jar \
+               /Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph-semantics-customer.json
+
+spark-submit --master local --driver-memory 4g --num-executors 2 --executor-memory 2g --executor-cores 2  \
+              --class com.nordstrom.nap.mm.app.MetaMorph \
+              --files "/Users/e1xx/repos/nap/metamorph/src/main/resources/metamorph-semantics.json", "/Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph.conf" \
+              /Users/e1xx/repos/nap/metamorph/target/metamorph-1.0-SNAPSHOT.jar \
+              /Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph-semantics-customer.json
+
 java -jar ~/repos/nap/ingestion/s3_to_kafka/build/libs/s3_to_kafka-0.8.0.jar --input=/Users/e1xx/test-data/0 --input_type=icon --keyArn=arn:aws:kms:uwest-2:221105833536:key/334a3d37-bebd-4c24-f1-5dcd3d3219c0
 
 docker run --rm -it --net=host confluentinc/cp-kafka kafka-topics --zookeeper 127.0.0.1:2181 --topic amperity_updates_avro --delete
