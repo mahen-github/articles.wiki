@@ -8,15 +8,15 @@ aws dynamodb scan --table-name tf-icon--region us-west-2 --filter-expression "sc
 
 aws dynamodb scan --table-name tf-icon --region us-west-2 --filter-expression "schemaVersion = :s" --expression-attribute-values '{ ":s": {"N" : "5"} }' --projection-expression "usid"
 
-===========
 LOCAL SCAN
 ===========
 aws dynamodb scan --table-name tf-icon-test --region us-west-2 --filter-expression "schemaVersion = :s" --expression-attribute-values '{ ":s": {"N" : "5"} }' --projection-expression "usid" --endpoint-url http://localhost:8000
 
 aws dynamodb scan --table-name tf-icon-test --region us-west-2  --projection-expression "usid" --endpoint-url http://localhost:8000
 
-==========
+
 Query
+==
 
 aws dynamodb query --table-name tf-icon --region us-west-2 \
  --key-condition-expression 'usid = :id' \
