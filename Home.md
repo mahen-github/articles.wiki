@@ -15,6 +15,8 @@ spark-submit --master local --driver-memory 4g --num-executors 2 --executor-memo
               --files "/Users/e1xx/repos/nap/metamorph/src/main/resources/metamorph-semantics.json", "/Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph.conf" \
               /Users/e1xx/repos/nap/metamorph/target/metamorph-1.0-SNAPSHOT.jar \
               /Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph-semantics-customer.json
+S3-to-kafka
+=
 
 java -jar ~/repos/nap/ingestion/s3_to_kafka/build/libs/s3_to_kafka-0.8.0.jar --input=/Users/e1xx/test-data/0 --input_type=icon --keyArn=arn:aws:kms:uwest-2:221105833536:key/334a3d37-bebd-4c24-f1-5dcd3d3219c0
 
