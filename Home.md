@@ -1,6 +1,7 @@
 Welcome to the articles wiki!
 
-
+Spark
+=
 
 spark-submit --master local --driver-memory 4g --num-executors 2 --executor-memory 2g --executor-cores 2  \
                --className=com.nordstrom.nap.mm.app.MetaMorph \
