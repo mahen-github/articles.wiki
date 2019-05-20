@@ -21,3 +21,12 @@ Query
 aws dynamodb query --table-name tf-icon --region us-west-2 \
  --key-condition-expression 'usid = :id' \
  --expression-attribute-values '{ ":id": {"S": "ICON::79188e3d-28a5-4555-967e-fe71bb09545b"}}'
+
+
+
+
+ aws dynamodb scan --table-name icon --region us-west-2 --endpoint-url http://localhost:8000
+ aws dynamodb list-tables--region us-west-2 --endpoint-url http://localhost:8000
+
+
+
