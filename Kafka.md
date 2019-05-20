@@ -91,3 +91,7 @@ cd ~/Downloads/confluent-5.2.1/bin; ./kafka-avro-console-consumer --bootstrap-se
    property print.key=true -key-deserializer=org.apache.kafka.common.serialization.KafkaAvroDeserializer \
    --value-deserializer=org.apache.kafka.common.serialization.KafkaAvroDeserializer
    
+
+
+kafka-topics --zookeeper 127.0.0.1:2181 --topic amperity_updates_avro --delete
+
