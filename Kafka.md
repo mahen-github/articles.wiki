@@ -95,3 +95,6 @@ cd ~/Downloads/confluent-5.2.1/bin; ./kafka-avro-console-consumer --bootstrap-se
 
 kafka-topics --zookeeper 127.0.0.1:2181 --topic amperity_updates_avro --delete
 
+
+
+   ./kafka-console-consumer --bootstrap-server 127.0.0.1:9092 --topic amperity_updates_avro --from-beginning
