@@ -20,7 +20,7 @@ java -jar ~/repos/nap/ingestion/s3_to_kafka/build/libs/s3_to_kafka-*.jar  --inpu
 
 
 Kafka_to_s3
-
+=
 
 java -jar ~/repos/nap/ingestion/kafka_to_s3/build/libs/kafka_to_s3-feature-adding-schema-version-to-dynamoDB-objectmodel-eef2cb1-dirty.jar --dynamo_db_endpoint=http://localhost:8000 --table_name=tf-icon --topic_name=icon_object_model_avro --spill_bucket_name tf-nap-nonprod-ops-landing
 
