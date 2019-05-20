@@ -20,3 +20,33 @@ docker run --rm -it --net=host confluentinc/cp-kafka kafka-topics --zookeeper 12
 curl -i -u "spectacular-hamster.3BGBRTV9LMW58F7:FZaGmwLU40-0tiSfHn5NCHCLmAjixeNcfyeqqEm2qkyJ8moOiMgFwMDmelflAfEfG9sUMlzuJmhjSUuetVBEvRDOHwrK3hv_6o9dOAlmLyCfgD0Raa5Pq-bFJf4886bO" https://schema-registry.nonprod.us-west-2.aws.proton.nordstrom.com/subjects
 
 curl -i -u "3BGBRTV9LMW58F7:FZaGmwLU40-0tiSfHn5NCHCLmAjixeNcfyeqqEm2qkyJ8moOiMgFwMDmelflAfEfG9sUMlzuJmhjSUuetVBEvRDOHwrK3hv_6o9dOAlmLyCfgD0Raa5Pq-bFJf4886bO" https://schema-registry.nonprod.us-west-2.aws.proton.nordstrom.com/subjects
+
+
+
+
+kafkacat -b kafka.nonprod.us-west-2.aws.proton.nordstrom.com:9093 \
+
+  -L -t icon_object_model_avro
+
+kafkacat   -X security.protocol=sasl_ssl \
+  -X sasl.mechanisms=SCRAM-SHA-512 \
+  -X sasl.username=spectacular-hamster.SGWBSGQLRZXGWAU \
+  -X sasl.password=s8GH9DdoztROqcIfy7Y2sfqmMKd75tTGGRUqHwwDfXD7_bGQKiqDPTCR2d2ojc6BNXIImr8Wsoz-yzdlToDKy0YrwIrmTztNagizjyLFeogvygGLdepwO1vcwUd5hP2Y \
+  -C -b meadow.prod.us-west-2.aws.proton.nordstrom.com:9093 -t icon_object_model_avro
+
+  kafkacat   -X security.protocol=sasl_ssl \
+   -X sasl.mechanisms=SCRAM-SHA-512 \
+   -X sasl.username=spectacular-hamster.SGWBSGQLRZXGWAU \
+   -X sasl.password=s8GH9DdoztROqcIfy7Y2sfqmMKd75tTGGRUqHwwDfXD7_bGQKiqDPTCR2d2ojc6BNXIImr8Wsoz-yzdlToDKy0YrwIrmTztNagizjyLFeogvygGLdepwO1vcwUd5hP2Y \
+   -C -b meadow.prod.us-west-2.aws.proton.nordstrom.com:9093 -t icon_object_model_avro \
+   -f "\n Key (%K bytes): %k\t\nValue (%S bytes): %s\n\Partition: %p\tOffset: %o\n--\n" \
+   
+   kafkacat   -X security.protocol=sasl_ssl \
+     -X sasl.mechanisms=SCRAM-SHA-512 \
+     -X sasl.username=spectacular-hamster.SGWBSGQLRZXGWAU \
+     -X sasl.password=s8GH9DdoztROqcIfy7Y2sfqmMKd75tTGGRUqHwwDfXD7_bGQKiqDPTCR2d2ojc6BNXIImr8Wsoz-yzdlToDKy0YrwIrmTztNagizjyLFeogvygGLdepwO1vcwUd5hP2Y \
+     -C -b meadow.prod.us-west-2.aws.proton.nordstrom.com:9093 -t icon_object_model_avro \
+    -p 0 -o beginning \
+  -f "\n Key (%K bytes): %k\t\nValue (%S bytes): %s\n\Partition: %p\tOffset: %o\n--\n" \
+
+curl -i -u spectacular-hamster.SGWBSGQLRZXGWAU:s8GH9DdoztROqcIfy7Y2sfqmMKd75tTGGRUqHwwDfXD7_bGQKiqDPTCR2d2ojc6BNXIImr8Wsoz-yzdlToDKy0YrwIrmTztNagizjyLFeogvygGLdepwO1vcwUd5hP2Y https://schema-registry.prod.us-west-2.aws.proton.nordstrom.com/subjects
