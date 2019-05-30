@@ -13,4 +13,4 @@ spark-submit --master local --driver-memory 4g --num-executors 2 --executor-memo
 /Users/e1xx/repos/nap/metamorph/src/dev/resources/metamorph-semantics-customer.json
 
 
---packages org.apache.spark:spark-avro_2.11:2.4.0 --class com.mahen.spark.Extractor --master yarn --deploy-mode yarn --driver-memory 4g --num-executors 2 --executor-memory 2g --executor-cores 2
+--packages org.apache.spark:spark-avro_2.11:2.4.0 --class com.mahen.spark.Extractor --master yarn --deploy-mode cluster --driver-memory 4g --num-executors 2 --executor-memory 2g --executor-cores 2
