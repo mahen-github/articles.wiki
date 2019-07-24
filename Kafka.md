@@ -98,3 +98,13 @@ kafka-topics --zookeeper 127.0.0.1:2181 --topic amperity_updates_avro --delete
 ./kafka-console-consumer --bootstrap-server 127.0.0.1:9092 --topic amperity_updates_avro --from-beginning
 
 ./kafka-console-consumer --bootstrap-server 127.0.0.1:9092 --topic customer_marketing_profiles_avro --from-beginning
+
+
+Create ==
+./kafka-topics --zookeeper 127.0.0.1:2181 --create --topic user_data_bck_producer --partitions 1 --replication-factor 1
+
+./kafka-topics --zookeeper 127.0.0.1:2181 --create --topic user_data_bck_consumer --partitions 1 --replication-factor 1
+
+./kafka-topics --zookeeper 127.0.0.1:2181 --create --topic user_data_fwd_producer --partitions 1 --replication-factor 1
+
+./kafka-topics --zookeeper 127.0.0.1:2181 --create --topic user_data_fwd_consumer --partitions 1 --replication-factor 1
