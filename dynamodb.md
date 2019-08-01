@@ -1,3 +1,5 @@
+aws dynamodb --endpoint-url http://localhost:8000 --region us-west-2
+
 aws dynamodb scan --table-name tf-icon --region us-west-2 --filter-expression "usid = :s " \
 --expression-attribute-values '{ ":s": { "S": "IEC::" }}'
 
