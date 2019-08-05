@@ -48,3 +48,5 @@ java -jar profile/build/libs/profile-0.8.0.jar --group_id 'abcd23921' --dynamo_d
 
 java -jar /Users/e1xx/repos/nap/ingestion/s3_to_kafka/build/libs/s3_to_kafka*.jar --input_type=Amperity --keyArn=arn:aws:kms:us-west-2:221105833536:key/334a3d37-bebd-4c24-a8f1-5dcd3d3219c0 --input=/Users/e1xx/test-data/data/amp/amp_icon_mahendran
 
+
+java -jar ~/repos/nap/ingestion/profile/build/libs/profile*.jar --use_sasl --kafka_bootstrap_servers meadow.prod.us-west-2.aws.proton.nordstrom.com:9093 --schema_registry_url https://schema-registry.prod.us-west-2.aws.proton.nordstrom.com --group_id nap-profile-generator --bucket_name tf-nap-prod-ops-landing --amperity_association_table_name tf-amperity-association --icon_table_name tf-icon --ertm_table_name tf-ertm --profile_spill_bucket_name tf-nap-prod-customerprofile-landing
