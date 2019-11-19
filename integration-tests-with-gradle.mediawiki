@@ -1,0 +1,38 @@
+
+Add the configurations
+    configurations {
+        integrationTestImplementation.extendsFrom testImplementation
+        integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+    }
+
+Add the source sets
+    sourceSets {
+        integrationTest {
+            java.srcDir file('src/integrationTest/java')
+            resources.srcDir file('src/integration-test/resources')
+            compileClasspath += sourceSets.main.output
+            runtimeClasspath += sourceSets.main.output
+}
+
+ task integrationTest(type: Test) {
+        testClassesDirs = sourceSets.integrationTest.output.classesDirs
+        classpath = sourceSets.integrationTest.runtimeClasspath
+        outputs.upToDateWhen { false }
+    }
+    
+    check.dependsOn integrationTest
+    integrationTest.mustRunAfter test
+
+Add this task to the subproject
+integrationTest {
+    useJUnitPlatform()
+    testLogging {
+        exceptionFormat "full"
+        showExceptions = true
+        showStackTraces = true
+        showStandardStreams = true
+    }
+}
+
+
+
