@@ -93,3 +93,14 @@ curl -X GET http://localhost:8081/config/user_data_bck_producer-value
 
 ### Kafka connectors
 curl -s -X POST -H "Content-type: application/json"  -d @objectmodel-connector.json http://localhost:28082/connectors
+
+
+#### List all the connectors
+
+curl http://localhost:8083/connectors for i in curl http://localhost:8083/connectors| jq '.[]'; do echo $i; done
+produce to kafka topic
+
+# Kafka Producer data
+./bin/kafka-avro-console-producer
+--broker-list localhost:9092 --topic orders
+--property value.schema='{"type":"record","name":"myrecord","fields":[{"name":"id","type":"int"},{"name":"product", "type": "string"}, {"name":"quantity", "type": "int"}, {"name":"price", "type": "float"}]}'
