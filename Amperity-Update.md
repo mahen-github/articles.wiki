@@ -1,2 +1,0 @@
-java -jar /Users/e1xx/repos/nap/ingestion/amperity_update/build/libs/amperity_update*.jar --kafka_bootstrap_servers 127.0.0.1:9092 --schema_registry_url http://localhost:8081 --group_id nap-amperity-update --bucket_name tf-nap-prod-ops-landing --amperity_association_table_name tf-amperity-association-test --producer_topic amperity_profile_creation_event_avro --consumer_topic amperity_updates_avro --dynamo_db_endpoint=http://localhost:8000 --use_sasl=false
-
