@@ -1,18 +1,19 @@
 # Docker kafka commands 
 
-docker run --rm -it --net=host confluentinc/cp-kafka kafka-console-consumer --bootstrap-server 127.0.0.1:9092 --topic _topic_name_ --group my-second-app --from-beginning
-
-
+### create
 docker run --rm -it --net=host confluentinc/cp-kafka kafka-topics --zookeeper 127.0.0.1:2181 --create --topic employee --partitions 1 --replication-factor 1
 
+### List all topics
 docker run --rm -it --net=host confluentinc/cp-kafka kafka-topics --zookeeper 127.0.0.1:2181 --list
  
-curl -i -u key:secret http://localhost:8081/subjects
+### Listen from beginning
 
 docker run --rm -it --net=host confluentinc/cp-kafka kafka-console-consumer --bootstrap-server 127.0.0.1:9092 --topic topic_name --from-beginning
 
-docker run --rm -it --net=host confluentinc/cp-kafka kafka-topics --zookeeper 127.0.0.1:2181 --list
+#### Liste from beginning with group
+docker run --rm -it --net=host confluentinc/cp-kafka kafka-console-consumer --bootstrap-server 127.0.0.1:9092 --topic _topic_name_ --group my-second-app --from-beginning
 
+### describe topic
 docker run --rm -it --net=host confluentinc/cp-kafka kafka-topics --zookeeper 127.0.0.1:2181 --describe --topic nap_watermark_avro
 
 
@@ -85,15 +86,24 @@ cd ~/Downloads/confluent-5.2.1/bin; ./kafka-avro-console-consumer --bootstrap-se
 ./kafka-topics --zookeeper 127.0.0.1:2181 --topic user_data_bck_consumer --delete
 ./kafka-topics --zookeeper 127.0.0.1:2181 --topic user_data_fwd_consumer --delete
 
+# Schema Registry
+### List subjects
+curl http://localhost:8081/subjects/
+
 ### cleanup schema-registry
 curl -X DELETE http://localhost:8081/subjects/user_data_bck_producer-value/versions/1
 
 ### Get config
-curl -X GET http://localhost:8081/config/user_data_bck_producer-value
+curl -X GET http://localhost:8081/config/
 
-### Kafka connectors
+#### for a specific subject
+curl -X GET http://localhost:8081/config/customer_model-value
+
+### Set config for a subject
+curl -X PUT -H "Content-Type: application/vnd.schemaregistry.v1+json" --data '{"compatibility": "NONE"}' http://localhost:8081/config/customer_model-value
+
+# Kafka connectors
 curl -s -X POST -H "Content-type: application/json"  -d @objectmodel-connector.json http://localhost:28082/connectors
-
 
 #### List all the connectors
 
