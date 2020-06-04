@@ -1,1 +1,1 @@
-[Bash Colors](https://github.com/mahen-github/articles/wiki/bash-colors)
+See the pages on the right
