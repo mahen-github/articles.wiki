@@ -1,1 +1,1 @@
-## Empty
+[Bash Colors](https://github.com/mahen-github/articles/wiki/bash-colors)
