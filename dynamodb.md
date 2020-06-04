@@ -4,7 +4,7 @@ aws dynamodb scan --table-name tf-icon --region us-west-2 --filter-expression "u
 --expression-attribute-values '{ ":s": { "S": "IEC::" }}'
 
 aws dynamodb scan --table-name tf-icon --region us-west-2 --filter-expression "usid = :s " \
---expression-attribute-values '{ ":s": { "S": "some_key" }}'
+--expression-attribute-values '{ ":s": { "S": "_some_key_" }}'
 
 aws dynamodb scan --table-name tf-icon--region us-west-2 --filter-expression "schemaVersion = :s" --expression-attribute-values '{ ":s": {"N" : "5"} }
 
@@ -23,7 +23,7 @@ Query
 
 aws dynamodb query --table-name tf-icon --region us-west-2 \
  --key-condition-expression 'usid = :id' \
- --expression-attribute-values '{ ":id": {"S": "ICON::79188e3d-28a5-4555-967e-fe71bb09545b"}}'
+ --expression-attribute-values '{ ":id": {"S": "_some_key_"}}'
 
 
 
